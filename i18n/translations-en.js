@@ -99,6 +99,7 @@ export const translations = {
         "imprint_contact_heading": "Contact:",
         "imprint_phone": "Phone: ***",
         "imprint_email": "contact@babanin.de",
+        "imprint_contact_form": "Contact form",
         "imprint_vat_heading": "VAT ID:",
         "imprint_vat_text": "Sales tax identification number according to § 27 a of the Sales Tax Law:",
         "imprint_vat_number": "No VAT Number",

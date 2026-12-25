@@ -11,17 +11,24 @@
     <meta property="og:url" content="https://babanin.de/imprint.html">
     <meta property="og:type" content="website">
     <title data-i18n="imprint_title">Imprint - Daniil Babanin</title>
+    <script>
+        // Runs before first paint. "german-pending" hides the English text from German visitors until the German
+        // text is in place. Language choice mirrors detectLanguage() in i18n/i18n.js.
+        (function () {
+            var root = document.documentElement;
+            var language = null;
+            try { language = localStorage.getItem('language'); } catch (error) { /* storage denied */ }
+            if (language !== 'en' && language !== 'de') language = navigator.language || 'en';
+            if (language.startsWith('de')) root.classList.add('german-pending');
+        })();
+    </script>
     <link rel="stylesheet" href="style.min.css">
     <link rel="preload" href="imprint.min.js" as="script">
     <link rel="prefetch" href="/i18n/shared.min.js" as="script">
     <link rel="prefetch" href="/i18n/i18n.min.js" as="script">
     <link rel="prefetch" href="/i18n/translations-en.min.js" as="script">
 </head>
-<body class="imprint-page no-js">
-    <script>
-        // Remove no-js class when JavaScript is available
-        document.body.classList.remove('no-js');
-    </script>
+<body class="imprint-page">
     <div class="container" role="main" aria-labelledby="imprint-header">
         <h1 id="imprint-header" data-i18n="imprint_header">Imprint</h1>
         
@@ -36,7 +43,8 @@
         <h2 id="imprint-contact-heading" data-i18n="imprint_contact_heading">Contact:</h2>
         <p>
             <span id="imprint-phone" data-i18n="imprint_phone">Phone: ***</span><br>
-            Email: <a href="mailto:contact@babanin.de" id="imprint-email" data-i18n="imprint_email">contact@babanin.de</a>
+            Email: <a href="mailto:contact@babanin.de" id="imprint-email" data-i18n="imprint_email">contact@babanin.de</a><br>
+            <a href="https://babanin.de/contact/" id="imprint-contact-form" data-i18n="imprint_contact_form">Contact form</a>
         </p>
         
         <h2 id="imprint-vat-heading" data-i18n="imprint_vat_heading">VAT ID:</h2>

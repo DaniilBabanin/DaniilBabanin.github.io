@@ -163,9 +163,9 @@ test.describe('storage denied', () => {
   test('particles can still be switched', async ({ page }) => {
     await denyStorage(page);
     await open(page, pages.homepage);
-    await expect(particleToggle(page)).toHaveText('Disable Particles');
+    await expect(particleToggle(page)).toHaveText('Disable Particles', { useInnerText: true });
     await particleToggle(page).click();
     await expect(page.locator('#particles-js canvas')).toHaveCount(0);
-    await expect(particleToggle(page)).toHaveText('Enable Particles');
+    await expect(particleToggle(page)).toHaveText('Enable Particles', { useInnerText: true });
   });
 });

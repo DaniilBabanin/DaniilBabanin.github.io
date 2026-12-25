@@ -94,7 +94,24 @@ function getParticleConfig() {
 }
 
 // Particles on by default; off only if user explicitly disabled them
-let particlesEnabled = localStorage.getItem('particles') !== 'off';
+let particlesEnabled = readParticlePreference() !== 'off';
+
+// The browser may deny storage. The choice then lasts until the page is closed.
+function readParticlePreference() {
+    try {
+        return localStorage.getItem('particles');
+    } catch (error) {
+        return null;
+    }
+}
+
+function saveParticlePreference() {
+    try {
+        localStorage.setItem('particles', particlesEnabled ? 'on' : 'off');
+    } catch (error) {
+        // Storage denied, see above
+    }
+}
 
 // Function to initialize particles
 function initParticles() {
@@ -131,96 +148,39 @@ function destroyParticles() {
     window.webglParticles = null;
 }
 
-// Update toggle button label, translated when i18n is ready
+// Show the label that matches the state. Both labels are in the HTML, so they get translated there.
 function updateToggleButton() {
-    const button = document.getElementById('toggle-particles');
-    if (!button) return;
-    const key = particlesEnabled ? 'particles_disable' : 'particles_enable';
-    const label = window.i18n ? window.i18n.t(key) : key;
-    button.textContent = label !== key
-        ? label
-        : (particlesEnabled ? 'Disable Particles' : 'Enable Particles');
+    document.getElementById('particles-disable-label').hidden = !particlesEnabled;
+    document.getElementById('particles-enable-label').hidden = particlesEnabled;
 }
 
-
-// Initialize i18n and translate content
+// Translate the page. Any failure keeps the English HTML.
 document.addEventListener('DOMContentLoaded', async function() {
-  // Import and initialize shared i18n
-  const { initializeI18n, translatePage, showContent } = await import('./i18n/shared.min.js');
-  const i18n = await initializeI18n();
-  
-  if (i18n) {
-    // Function to translate all data-i18n attributes with special handling for HTML content
-    function translatePageWithHTML() {
-      // Handle regular translations
-      translatePage(i18n);
-      
-      // Special handling for elements with HTML content
-      // Skills summary
-      const skillsSummary = document.getElementById('skills-summary');
-      if (skillsSummary) {
-        skillsSummary.innerHTML = i18n.t('skills_summary') + ' <a href="#" id="skills-link">' + i18n.t('skills_link') + '</a>.';
-        // Reattach event listener to skills link
-        document.getElementById('skills-link').addEventListener('click', function(e) {
-          e.preventDefault();
-          // Dispatch custom event to trigger expandSkills
-          document.dispatchEvent(new CustomEvent('expandSkillsRequested'));
-        });
-      }
-      
-      // CV contact
-      const cvContact = document.getElementById('cv-contact');
-      if (cvContact) {
-        cvContact.innerHTML = i18n.t('cv_contact') + ' <a href="mailto:contact@babanin.de">' + i18n.t('cv_email_address') + '</a>.';
-      }
-
-      // Toggle button label
-      updateToggleButton();
+    try {
+        const { setupLanguage } = await import('./i18n/shared.min.js');
+        await setupLanguage();
+    } catch (error) {
+        console.error('Translations unavailable, keeping the English page:', error);
     }
-    
-    // Initial translation
-    translatePageWithHTML();
-    
-    // Show content
-    showContent();
-    
-    // Set up language switcher
-    const languageSwitcher = document.getElementById('language-switcher');
-    if (languageSwitcher) {
-      // Set the selected option to the current language
-      languageSwitcher.value = i18n.getCurrentLanguage();
+    document.documentElement.classList.remove('german-pending');
+});
 
-      // Add event listener for language change
-      languageSwitcher.addEventListener('change', async function() {
-        const newLanguage = this.value;
-        if (await i18n.setLanguage(newLanguage)) {
-          translatePageWithHTML();
+document.addEventListener('DOMContentLoaded', function() {
+    updateToggleButton();
+
+    document.getElementById('toggle-particles').addEventListener('click', function() {
+        particlesEnabled = !particlesEnabled;
+        saveParticlePreference();
+
+        if (particlesEnabled) {
+            initParticles();
+        } else {
+            // Destroy particles to stop calculations
+            destroyParticles();
         }
-      });
-    }
-  } else {
-    // Show content even if i18n fails
-    showContent();
-  }
-    const toggleButton = document.getElementById('toggle-particles');
 
-    if (toggleButton) {
         updateToggleButton();
-
-        toggleButton.addEventListener('click', function() {
-            particlesEnabled = !particlesEnabled;
-            localStorage.setItem('particles', particlesEnabled ? 'on' : 'off');
-
-            if (particlesEnabled) {
-                initParticles();
-            } else {
-                // Destroy particles to stop calculations
-                destroyParticles();
-            }
-
-            updateToggleButton();
-        });
-    }
+    });
 
     // Handle window resize to adjust particles for device changes.
     // Debounced, and height-only changes (mobile URL bar) are ignored.

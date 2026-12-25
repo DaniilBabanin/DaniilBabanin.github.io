@@ -33,7 +33,7 @@ test.describe('toggle', () => {
   test('runs by default, and the toggle stops and restarts it', async ({ page }) => {
     await open(page, pages.homepage);
     await expect(canvases(page)).toHaveCount(1);
-    await expect(particleToggle(page)).toHaveText('Disable Particles');
+    await expect(particleToggle(page)).toHaveText('Disable Particles', { useInnerText: true });
     await particleToggle(page).click();
     await expect(canvases(page)).toHaveCount(0);
     expect(await countAnimationFrames(page, 300)).toBe(0);
@@ -76,7 +76,7 @@ test.describe('reduced motion', () => {
   test('starts without particles, and they can be enabled', async ({ page }) => {
     await open(page, pages.homepage);
     await expect(canvases(page)).toHaveCount(0);
-    await expect(particleToggle(page)).toHaveText('Enable Particles');
+    await expect(particleToggle(page)).toHaveText('Enable Particles', { useInnerText: true });
     await particleToggle(page).click();
     await expect(canvases(page)).toHaveCount(1);
     await page.reload({ waitUntil: 'networkidle' });
@@ -112,7 +112,7 @@ test.describe('with a controlled clock', () => {
       await particleToggle(page).click();
       await page.clock.runFor(1000);
       await expect(canvases(page)).toHaveCount(0);
-      await expect(particleToggle(page)).toHaveText('Enable Particles');
+      await expect(particleToggle(page)).toHaveText('Enable Particles', { useInnerText: true });
       const before = await page.evaluate(() => window.animationFrames);
       await page.clock.runFor(500);
       expect(await page.evaluate(() => window.animationFrames)).toBe(before);

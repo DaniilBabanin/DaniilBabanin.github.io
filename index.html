@@ -22,6 +22,19 @@
 		<link rel="preload" as="font" href="/font/Lato-Regular.woff2" type="font/woff2" crossorigin="anonymous">
 		<link rel="preload" as="font" href="/font/EBGaramond-Regular.woff2" type="font/woff2" crossorigin="anonymous">
 		<link rel="preload" as="font" href="/font/SourceCodePro-Light.woff2" type="font/woff2" crossorigin="anonymous">
+		<script>
+			// Runs before first paint. "js" lets the stylesheet show one view at a time.
+			// "german-pending" hides the English text from German visitors until the German
+			// text is in place. Language choice mirrors detectLanguage() in i18n/i18n.js.
+			(function () {
+				var root = document.documentElement;
+				var language = null;
+				root.classList.add('js');
+				try { language = localStorage.getItem('language'); } catch (error) { /* storage denied */ }
+				if (language !== 'en' && language !== 'de') language = navigator.language || 'en';
+				if (language.startsWith('de')) root.classList.add('german-pending');
+			})();
+		</script>
 		<link rel="stylesheet" href="style.min.css">
 		<link rel="icon" href="/favicon.ico">
 		<link rel="manifest" href="/manifest.json">
@@ -61,12 +74,9 @@
 		}
 		</script>
 	</head>
-	<body class="no-js">
+	<body>
 		<div class="particles" id="particles-js" aria-hidden="true"></div>
-		<button id="toggle-particles" aria-label="Toggle particle animation">Disable Particles</button>
-		<script>
-			document.body.classList.remove('no-js');
-		</script>
+		<button id="toggle-particles" aria-label="Toggle particle animation"><span id="particles-disable-label" data-i18n="particles_disable">Disable Particles</span><span id="particles-enable-label" data-i18n="particles_enable" hidden>Enable Particles</span></button>
 		<script src="particles-webgl.min.js" defer></script>
 		<script src="app.min.js" defer></script>
 		
@@ -77,7 +87,7 @@
 						<h1 id="name" data-i18n="name" itemprop="name">Daniil Babanin</h1>
 						<p id="tagline" data-i18n="tagline">I make complex financial applications easier to operate, understand, report on and improve.</p>
 						<div class="bottom">
-							<p id="skills-summary">View a summary of my skills <a href="#" id="skills-link" aria-label="View skills summary">here</a>.</p>
+							<p id="skills-summary"><span data-i18n="skills_summary">View a summary of my skills</span> <a href="#skills-content" id="skills-link" data-i18n="skills_link">here</a>.</p>
 							<div class="contact-options-container">
 								<div class="contact-options" id="contact-options">
 									<a class="contact-options-fade1" href="https://babanin.de/contact/" title="Contact" aria-label="Contact">
@@ -198,7 +208,7 @@
 						</ul>
 						
 						<p id="cv-summary-footer" data-i18n="cv_summary_footer">Project details and references on request.</p>
-						<p id="cv-contact" data-i18n="cv_contact">For a full CV with specific experiences, please contact me at <a href="mailto:contact@babanin.de" data-i18n="cv_email_address">contact@babanin.de</a>.</p>
+						<p id="cv-contact"><span data-i18n="cv_contact">For a full CV with specific experiences, please contact me at</span> <a href="mailto:contact@babanin.de" data-i18n="cv_email_address">contact@babanin.de</a>.</p>
 						<br>
 						<br>
 					</div>
@@ -268,19 +278,10 @@
 				}
 				
 				// Handle skills link click
-				document.addEventListener('expandSkillsRequested', function(e) {
+				document.getElementById('skills-link').addEventListener('click', function(e) {
+					e.preventDefault();
 					expandSkills();
 				});
-
-				// Fallback so the link works even if i18n fails to load;
-				// app.js re-attaches its own handler after translations replace this link
-				const skillsLink = document.getElementById('skills-link');
-				if (skillsLink) {
-					skillsLink.addEventListener('click', function(e) {
-						e.preventDefault();
-						expandSkills();
-					});
-				}
 				
 				// Handle click outside frame to collapse
 				body.addEventListener('click', function(e) {

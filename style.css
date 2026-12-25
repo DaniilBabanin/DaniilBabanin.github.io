@@ -3,22 +3,6 @@
     scrollbar-width: thin;
     scrollbar-color: rgba(102, 217, 239, 0.5) transparent;
   }
-
-  .frame {
-    display: none;
-  }
-  
-  .frame.loaded {
-    display: block;
-  }
-  
-  .imprint-page .container {
-    display: none;
-  }
-  
-  .imprint-page .container.loaded {
-    display: block;
-  }
 }
 
 ::-webkit-scrollbar {
@@ -37,14 +21,11 @@
 html,body{
   margin:0;
   background-color:#1F1F1F;
-  height: 100%;
-  overflow: hidden;
 }
 
 body {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
   min-height: 100vh;
 }
 
@@ -70,25 +51,20 @@ div{
 	color:#ffffff;
 }
 
-/* Hide content when JavaScript is not available */
-.no-js .frame {
-  display: none;
+/* German visitors do not see the English text while the German text loads.
+   The scripts remove the class. The animation shows the page after 2 s even if
+   no script runs. */
+.german-pending body > :not(.particles) {
+  animation: hold-hidden 2s step-end both;
 }
 
-/* Hide imprint content when JavaScript is not available */
-.no-js .imprint-page .container {
-  display: none;
-}
-
-.imprint-page .container {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
-}
-
-.imprint-page .container.loaded {
-  opacity: 1;
-  visibility: visible;
+@keyframes hold-hidden {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
 }
 
 #initial-content h1{
@@ -164,38 +140,17 @@ a[href^="mailto"] {
   border-radius: 15px;
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
   transform-style: preserve-3d;
-  touch-action: none;
   animation: fadeIn 0.5s ease-out;
   transition: all 0.5s ease-out;
   transform-origin: center center;
-  margin: 0 auto;
-  opacity: 0;
-  visibility: hidden;
+  margin: auto; /* centers, and keeps the top reachable when taller than the window */
 }
 
-.frame.loaded {
-  opacity: 1;
-  visibility: visible;
-}
-
-.frame.expanded {
-  position: fixed;
-  top: 10%;
-  left: 5%;
+/* Without JavaScript the card shows the profile and Skills below each other */
+.frame.expanded,
+html:not(.js) .frame {
   width: 90%;
-  height: 85%;
-  z-index: 100;
   border-radius: 0;
-  overflow: hidden;
-  transition: all 0.5s ease-out;
-}
-
-.frame.expanded .inner {
-  overflow-y: auto;
-  overflow-x: hidden;
-  height: 95%;
-  padding-right: 15px; /* Adjust for scrollbar width */
-  box-sizing: content-box;
 }
 
 .inner{
@@ -204,22 +159,8 @@ a[href^="mailto"] {
   position: relative;
 }
 
-.content-container {
-  position: relative;
-  min-height: 300px; /* Adjust based on content */
-}
-
-#initial-content, #skills-content {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  transition: opacity 0.3s ease-out;
-}
-
-#initial-content.hiding, #skills-content:not(.showing) {
-  opacity: 0;
-  pointer-events: none;
+.js #initial-content.hiding, .js #skills-content:not(.showing) {
+  display: none;
 }
 
 .contact-options-container {
@@ -257,11 +198,6 @@ a[href^="mailto"] {
   animation: fadeIn 0.3s ease-in;
   animation-delay: 1.3s;
   opacity: 1;
-}
-
-#skills-content.showing {
-  opacity: 1;
-  pointer-events: auto;
 }
 
 .bottom{
@@ -395,13 +331,6 @@ a[href^="mailto"] {
     height: auto;
   }
   
-  .frame.expanded {
-    width: 90%;
-    height: 90%;
-    top: 10%;
-    left: 5%;
-  }
-  
   #initial-content h1 {
     font-size: 40px;
     margin-bottom: 15px;
@@ -477,15 +406,10 @@ a[href^="mailto"] {
 }
 
 @media screen and (max-width: 480px) {
-  .frame {
+  .frame,
+  .frame.expanded,
+  html:not(.js) .frame {
     width: 95%;
-  }
-  
-  .frame.expanded {
-    width: 95%;
-    height: 95%;
-    top: 5%;
-    left: 2.5%;
   }
   
   #initial-content h1 {
@@ -590,10 +514,8 @@ canvas{
 }
 
 #particles-js{
-  position: absolute; z-index: 0;
-  vertical-align:bottom;
-  height:100%;
-  width: 100%;
+  position: fixed; z-index: 0;
+  inset: 0;
   background:#1F1F1F;
   opacity: 0;
   transition: opacity 2s ease-in-out;

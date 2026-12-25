@@ -5,94 +5,66 @@
 
 class I18n {
   constructor() {
-    this.translations = {};
-    this.currentLanguage = 'en';
+    this.translations = {}; // the loaded language only
+    this.currentLanguage = 'en'; // the HTML is English until a dictionary is loaded
     this.defaultLanguage = 'en';
     this.supportedLanguages = ['en', 'de'];
+    this.latestRequest = 0;
   }
 
   async init() {
-    // Detect language first
-    this.currentLanguage = this.detectLanguage();
-    
-    // Load translations
-    try {
-      // Dynamically import the appropriate translation file based on detected language
-      if (this.currentLanguage === 'de') {
-        const translationsModule = await import('./translations-de.min.js');
-        this.translations = translationsModule.translations;
-      } else {
-        // Default to English
-        const translationsModule = await import('./translations-en.min.js');
-        this.translations = translationsModule.translations;
-      }
-    } catch (error) {
-      console.error('Failed to load translations:', error);
-      // Fallback to empty translations
-      this.translations = { en: {}, de: {} };
-    }
+    await this.loadLanguage(this.detectLanguage());
   }
 
   detectLanguage() {
     // Check if we already have a language preference in localStorage
-    if (typeof localStorage !== 'undefined') {
-      const savedLanguage = localStorage.getItem('language');
-      if (savedLanguage && this.supportedLanguages.includes(savedLanguage)) {
-        return savedLanguage;
-      }
+    let savedLanguage = null;
+    try {
+      savedLanguage = localStorage.getItem('language');
+    } catch (error) {
+      // Storage denied: fall through to the browser language
     }
-
-    // Check browser language
-    let browserLanguage = 'en';
-    if (typeof navigator !== 'undefined') {
-      browserLanguage = navigator.language || navigator.userLanguage || 'en';
+    if (this.supportedLanguages.includes(savedLanguage)) {
+      return savedLanguage;
     }
 
     // If German is detected, use German, otherwise default to English
-    if (browserLanguage.startsWith('de')) {
-      return 'de';
-    }
+    const browserLanguage = navigator.language || 'en';
+    return browserLanguage.startsWith('de') ? 'de' : this.defaultLanguage;
+  }
 
-    return this.defaultLanguage;
+  // Load a dictionary and make its language active. Returns false, with nothing
+  // changed, when loading fails or a later request has replaced this one.
+  async loadLanguage(language) {
+    const request = ++this.latestRequest;
+    try {
+      const translationsModule = language === 'de'
+        ? await import('./translations-de.min.js')
+        : await import('./translations-en.min.js');
+      if (request !== this.latestRequest) return false;
+      this.translations = translationsModule.translations[language];
+      this.currentLanguage = language;
+      return true;
+    } catch (error) {
+      console.error(`Failed to load translations for ${language}:`, error);
+      return false;
+    }
   }
 
   async setLanguage(language) {
-    if (this.supportedLanguages.includes(language)) {
-      this.currentLanguage = language;
-      if (typeof localStorage !== 'undefined') {
-        localStorage.setItem('language', language);
-      }
-      
-      // Dynamically load translations for the new language
-      try {
-        let translationsModule;
-        if (language === 'de') {
-          translationsModule = await import('./translations-de.min.js');
-        } else {
-          // Default to English
-          translationsModule = await import('./translations-en.min.js');
-        }
-        this.translations = translationsModule.translations;
-      } catch (error) {
-        console.error(`Failed to load translations for ${language}:`, error);
-      }
-      
-      return true;
+    if (!this.supportedLanguages.includes(language)) return false;
+    if (!(await this.loadLanguage(language))) return false;
+    try {
+      localStorage.setItem('language', language);
+    } catch (error) {
+      // Storage denied: the choice lasts until the page is closed
     }
-    return false;
+    return true;
   }
 
+  // Returns undefined for a missing key, so that callers can keep the existing text
   t(key) {
-    // Return translated string or key if not found
-    if (this.translations[this.currentLanguage] && this.translations[this.currentLanguage][key]) {
-      return this.translations[this.currentLanguage][key];
-    }
-    // Fallback to English if translation not found
-    if (this.translations['en'] && this.translations['en'][key]) {
-      return this.translations['en'][key];
-    }
-    // Return key if no translation found
-    return key;
+    return this.translations[key];
   }
 
   getCurrentLanguage() {
