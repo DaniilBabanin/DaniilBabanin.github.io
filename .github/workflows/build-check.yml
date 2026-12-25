@@ -14,3 +14,5 @@ jobs:
       - run: npm run build
       - name: Verify committed minified files are up to date
         run: git diff --exit-code
+      - run: npx playwright install --with-deps chromium firefox
+      - run: npm test
