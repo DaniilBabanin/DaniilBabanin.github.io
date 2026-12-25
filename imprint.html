@@ -29,6 +29,12 @@
     <link rel="prefetch" href="/i18n/translations-en.min.js" as="script">
 </head>
 <body class="imprint-page">
+    <div class="page-controls">
+        <select id="language-switcher" aria-label="Select language">
+            <option value="en" selected>EN</option>
+            <option value="de">DE</option>
+        </select>
+    </div>
     <div class="container" role="main" aria-labelledby="imprint-header">
         <h1 id="imprint-header" data-i18n="imprint_header">Imprint</h1>
         
@@ -196,11 +202,6 @@
         </p>
         
         <a href="index.html" class="back-link" id="imprint-back" data-i18n="imprint_back">← Back to main page</a>
-        
-        <select id="language-switcher" aria-label="Select language">
-            <option value="en" selected>EN</option>
-            <option value="de">DE</option>
-        </select>
     </div>
     
     <script src="imprint.min.js" defer></script>

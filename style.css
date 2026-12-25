@@ -26,6 +26,7 @@ html,body{
 body {
   display: flex;
   flex-direction: column;
+  gap: 20px;
   min-height: 100vh;
 }
 
@@ -144,6 +145,13 @@ a[href^="mailto"] {
   transition: all 0.5s ease-out;
   transform-origin: center center;
   margin: auto; /* centers, and keeps the top reachable when taller than the window */
+  overflow-wrap: anywhere;
+}
+
+/* German compounds are long: hyphenate them instead of breaking anywhere */
+:lang(de) .frame,
+:lang(de) .container {
+  hyphens: auto;
 }
 
 /* Without JavaScript the card shows the profile and Skills below each other */
@@ -167,7 +175,7 @@ html:not(.js) .frame {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 150px;
+  margin-top: 30px;
 }
 
 .contact-options {
@@ -201,7 +209,6 @@ html:not(.js) .frame {
 }
 
 .bottom{
-  margin-bottom: 40px;
   margin-top: 30px;
   animation: slideUp 1s ease-out 0.6s both;
   transition: opacity 0.3s ease-out;
@@ -522,10 +529,10 @@ canvas{
 }
 
 #toggle-particles {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 10;
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  margin: 20px 20px 0 0;
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -544,11 +551,18 @@ canvas{
   transform: scale(1.05);
 }
 
+/* Language selector, and on the homepage the imprint link */
+.page-controls {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0 10px 10px 0;
+}
+
 #imprint-link {
-  position: fixed;
-  bottom: 10px;
-  right: 10px;
-  z-index: 10;
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -567,16 +581,6 @@ canvas{
   background: rgba(255, 255, 255, 0.2);
   opacity: 1;
   transform: scale(1.05);
-}
-
-/* Language switcher styles */
-#language-switcher {
-  position: fixed;
-  bottom: 10px;
-  right: 120px;
-  z-index: 10;
-  display: flex;
-  gap: 10px;
 }
 
 .lang-button {
@@ -607,10 +611,6 @@ canvas{
 .imprint-page {
   margin: 0;
   padding: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
   font-family: "EBGaramond-Regular";
   padding: 20px;
   box-sizing: border-box;
@@ -621,12 +621,11 @@ canvas{
 .imprint-page .container {
   max-width: 800px;
   width: 100%;
-  margin: 40px auto;
+  margin: 0 auto;
   padding: 30px;
   border-radius: 10px;
   box-sizing: border-box;
-  overflow-y: auto;
-  max-height: 90vh;
+  overflow-wrap: anywhere;
   background: rgba(0, 0, 0, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
