@@ -1,6 +1,6 @@
 // Opening, closing and tabbing through the Skills view.
 import { test, expect } from '@playwright/test';
-import { expectOnlyView, languageSelect, open, pages } from './helpers.mjs';
+import { expectOnlyView, languageSelect, open, pages, settle } from './helpers.mjs';
 
 const opener = page => page.locator('#skills-link');
 const back = page => page.locator('#skills-back');
@@ -8,6 +8,7 @@ const title = page => page.locator('#skills-title');
 
 test.beforeEach(async ({ page }) => {
   await open(page, pages.homepage);
+  await settle(page); // the card fades in after loading
 });
 
 async function openWithEnter(page) {

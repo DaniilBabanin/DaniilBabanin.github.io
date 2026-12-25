@@ -87,7 +87,7 @@
 						<h1 id="name" data-i18n="name" itemprop="name">Daniil Babanin</h1>
 						<p id="tagline" data-i18n="tagline">I make complex financial applications easier to operate, understand, report on and improve.</p>
 						<div class="bottom">
-							<p id="skills-summary"><span data-i18n="skills_summary">View a summary of my skills</span> <a href="#skills-content" id="skills-link" data-i18n="skills_link">here</a>.</p>
+							<p id="skills-summary"><a href="#skills-content" id="skills-link" data-i18n="skills_link">View skills</a></p>
 							<div class="contact-options-container">
 								<div class="contact-options" id="contact-options">
 									<a class="contact-options-fade1" href="https://babanin.de/contact/" title="Contact" aria-label="Contact">
@@ -123,7 +123,8 @@
 						</div>
 					</div>
 					<div id="skills-content" class="skills-content" role="region" aria-labelledby="skills-title">
-						<h1 id="skills-title" data-i18n="skills_title" itemprop="jobTitle">Professional Skills</h1>
+						<button type="button" id="skills-back" data-i18n="skills_back">← Back</button>
+						<h1 id="skills-title" tabindex="-1" data-i18n="skills_title" itemprop="jobTitle">Professional Skills</h1>
 						<h3 id="cv-summary" data-i18n="cv_summary">Summary</h3>
 					<h5 id="cv-summary-text" data-i18n="cv_summary_text">Application Manager in investment and corporate banking at ODDO BHF SE. Over 10 years in IT: software development, system architecture, operations leadership.</h5>
 
@@ -227,77 +228,36 @@
 		
 		<script type="text/javascript">
 
-			// Handle skills link click and complex animation sequence
+			// Switch the card between the profile and Skills. The "expanded" class is the
+			// only state: the stylesheet hides the view that does not match it.
 			document.addEventListener('DOMContentLoaded', function() {
-				const initialContent = document.getElementById('initial-content');
-				const skillsContent = document.getElementById('skills-content');
 				const frame = document.querySelector('.frame');
-				const body = document.querySelector('body');
-				
-				// State variable to track if skills are expanded
-				let skillsExpanded = false;
-				
-				// Function to expand skills
-				function expandSkills() {
-					if (skillsExpanded) return;
-					
-					skillsExpanded = true;
-					
-					// 1. Fade away initial content immediately
-					initialContent.classList.add('hiding');
-					
-					// 2. After a short delay, expand frame
-					setTimeout(() => {
-						// Add expanded class for CSS transitions
-						frame.classList.add('expanded');
-						
-						// Show skills content after frame expands
-						setTimeout(() => {
-							skillsContent.classList.add('showing');
-						}, 300);
-					}, 150); // Short delay for initial content to fade
+				const opener = document.getElementById('skills-link');
+				const skillsTitle = document.getElementById('skills-title');
+
+				function showSkills(open) {
+					if (frame.classList.contains('expanded') === open) return;
+					frame.classList.toggle('expanded', open);
+					window.scrollTo(0, 0);
+					(open ? skillsTitle : opener).focus();
 				}
-				
-				// Function to collapse skills
-				function collapseSkills() {
-					if (!skillsExpanded) return;
-					
-					skillsExpanded = false;
-					
-					// 1. Fade away skills content
-					skillsContent.classList.remove('showing');
-					
-					// 2. After skills content fades, collapse frame
-					setTimeout(() => {
-						// Remove expanded class for CSS transitions
-						frame.classList.remove('expanded');
-						
-						// 3. After frame collapses, show initial content and re-enable VanillaTilt
-						setTimeout(() => {
-							initialContent.classList.remove('hiding');
-						}, 50); // Wait for frame to collapse
-					}, 300); // Wait for skills content to fade
-				}
-				
-				// Handle skills link click
-				document.getElementById('skills-link').addEventListener('click', function(e) {
+
+				opener.addEventListener('click', function(e) {
 					e.preventDefault();
-					expandSkills();
+					showSkills(true);
 				});
-				
-				// Handle click outside frame to collapse
-				body.addEventListener('click', function(e) {
-					const toggleButton = document.getElementById('toggle-particles');
-					if (skillsExpanded && !frame.contains(e.target) && e.target !== toggleButton && !toggleButton.contains(e.target)) {
-						collapseSkills();
-					}
+
+				document.getElementById('skills-back').addEventListener('click', function() {
+					showSkills(false);
 				});
-				
-				// Handle Escape key to collapse
+
 				document.addEventListener('keydown', function(e) {
-					if (skillsExpanded && e.key === 'Escape') {
-						collapseSkills();
-					}
+					if (e.key === 'Escape') showSkills(false);
+				});
+
+				// A click on the background closes Skills, a click on a page control does not
+				document.body.addEventListener('click', function(e) {
+					if (!e.target.closest('.frame, .page-controls, #toggle-particles')) showSkills(false);
 				});
 			});
 

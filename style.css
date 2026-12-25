@@ -117,6 +117,11 @@ a:hover {
   transform: scale(1.15);
 }
 
+:focus-visible {
+  outline: 2px solid #66D9EF;
+  outline-offset: 3px;
+}
+
 a[href^="mailto"]:hover {
   color: #A6E22E;
   text-decoration: underline;
@@ -167,8 +172,20 @@ html:not(.js) .frame {
   position: relative;
 }
 
-.js #initial-content.hiding, .js #skills-content:not(.showing) {
-  display: none;
+#initial-content, #skills-content {
+  transition: opacity 0.3s ease-out;
+}
+
+/* The inactive view takes no space, and nothing in it can get focus. It is not
+   "display: none" because that would replay the entry animations on return. */
+.js .frame:not(.expanded) #skills-content,
+.js .frame.expanded #initial-content {
+  visibility: hidden;
+  height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+  opacity: 0;
 }
 
 .contact-options-container {
@@ -214,11 +231,6 @@ html:not(.js) .frame {
   transition: opacity 0.3s ease-out;
 }
 
-.bottom.hiding {
-  opacity: 0;
-  animation: none;
-}
-
 .bottom h2 {
   font-family: "EBGaramond-Regular";
   font-size: 28px;
@@ -232,6 +244,26 @@ html:not(.js) .frame {
   font-size: 20px;
   margin: 10px 0;
   color: #d5d5d5;
+}
+
+/* Stays in view while the long Skills text scrolls */
+#skills-back {
+  position: sticky;
+  top: 10px;
+  z-index: 1;
+  background: #1F1F1F;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  color: white;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  cursor: pointer;
+  font-family: 'SourceCodePro-Light', serif;
+  font-size: 14px;
+}
+
+html:not(.js) #skills-back {
+  display: none;
 }
 
 /* Skills Content Styling */
