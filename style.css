@@ -153,10 +153,16 @@ a[href^="mailto"] {
   overflow-wrap: anywhere;
 }
 
-/* German compounds are long: hyphenate them instead of breaking anywhere */
-:lang(de) .frame,
+/* German compounds are long: hyphenate them instead of breaking anywhere.
+   An email address must not get a hyphen. */
+:lang(de) #skills-content,
 :lang(de) .container {
   hyphens: auto;
+  hyphenate-limit-chars: 14 5 5;
+}
+
+a[href^="mailto"] {
+  hyphens: none;
 }
 
 /* Without JavaScript the card shows the profile and Skills below each other */
@@ -199,6 +205,15 @@ html:not(.js) .frame {
   display: flex;
   width: 100%;
   justify-content: space-around;
+}
+
+.contact-options a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-family: "SourceCodePro-Light", sans-serif;
+  font-size: 14px;
 }
 
 .contact-options-fade1 {
@@ -451,6 +466,10 @@ html:not(.js) #skills-back {
     width: 95%;
   }
   
+  .contact-options a {
+    font-size: 12px;
+  }
+
   #initial-content h1 {
     font-size: 36px;
     margin-bottom: 12px;

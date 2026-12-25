@@ -34,12 +34,14 @@ export async function loadLanguageTranslations(language) {
 
 // Replace text and attributes with translations. Missing keys leave them unchanged.
 export function translatePage(i18n) {
+  document.documentElement.lang = i18n.getCurrentLanguage();
+
   document.querySelectorAll('[data-i18n]').forEach(element => {
     const translation = i18n.t(element.getAttribute('data-i18n'));
     if (translation !== undefined) element.textContent = translation;
   });
 
-  for (const attribute of ['placeholder', 'title']) {
+  for (const attribute of ['aria-label', 'content', 'placeholder', 'title']) {
     document.querySelectorAll(`[data-i18n-${attribute}]`).forEach(element => {
       const translation = i18n.t(element.getAttribute(`data-i18n-${attribute}`));
       if (translation !== undefined) element.setAttribute(attribute, translation);

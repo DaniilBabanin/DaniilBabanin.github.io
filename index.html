@@ -3,9 +3,9 @@
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<meta name="description" data-i18n="meta_description" content="Daniil Babanin - Application Manager (Investment & Corporate Banking), Operations Director, System Architect, Software Developer">
-		<meta name="keywords" data-i18n="meta_keywords" content="Daniil Babanin, Application Manager, Investment Banking, Operations Director, System Architect, Software Developer, Programmer">
-		<meta name="author" data-i18n="meta_author" content="Daniil Babanin">
+		<meta name="description" data-i18n-content="meta_description" content="Daniil Babanin - Application Manager (Investment & Corporate Banking), Operations Director, System Architect, Software Developer">
+		<meta name="keywords" data-i18n-content="meta_keywords" content="Daniil Babanin, Application Manager, Investment Banking, Operations Director, System Architect, Software Developer, Programmer">
+		<meta name="author" data-i18n-content="meta_author" content="Daniil Babanin">
 		<meta name="robots" content="index, follow">
 		<meta property="og:url" content="https://babanin.de">
 		<meta property="og:type" content="website">
@@ -76,11 +76,11 @@
 	</head>
 	<body>
 		<div class="particles" id="particles-js" aria-hidden="true"></div>
-		<button id="toggle-particles" aria-label="Toggle particle animation"><span id="particles-disable-label" data-i18n="particles_disable">Disable Particles</span><span id="particles-enable-label" data-i18n="particles_enable" hidden>Enable Particles</span></button>
+		<button id="toggle-particles"><span id="particles-disable-label" data-i18n="particles_disable">Disable Particles</span><span id="particles-enable-label" data-i18n="particles_enable" hidden>Enable Particles</span></button>
 		<script src="particles-webgl.min.js" defer></script>
 		<script src="app.min.js" defer></script>
 		
-		<div class="frame" role="main" aria-label="Personal Information" itemscope itemtype="http://schema.org/Person">
+		<div class="frame" role="main" data-i18n-aria-label="main_label" aria-label="Personal Information" itemscope itemtype="http://schema.org/Person">
 			<div class="inner">
 				<div class="content-container">
 					<div id="initial-content" role="region" aria-labelledby="name">
@@ -90,20 +90,22 @@
 							<p id="skills-summary"><a href="#skills-content" id="skills-link" data-i18n="skills_link">View skills</a></p>
 							<div class="contact-options-container">
 								<div class="contact-options" id="contact-options">
-									<a class="contact-options-fade1" href="https://babanin.de/contact/" title="Contact" aria-label="Contact">
+									<a class="contact-options-fade1" href="https://babanin.de/contact/">
 										<svg width="50" height="50" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 											<path class="cls-1" d="M22,12.27v4.37a2,2,0,0,1-2,2H4a2,2,0,0,1-2-2V7.36a2,2,0,0,1,2-2h6.76"/>
 											<path class="cls-2" d="M19.3,4.25a1,1,0,0,0-1.42,0l-6,6h0l-.1,3a.21.21,0,0,0,.23.22l3-.1h0l6-6A1,1,0,0,0,21,6Z"/>
 										</svg>
+										<span data-i18n="contact_message">Message</span>
 									</a>
-									<a class="contact-options-fade2" href="mailto:contact@babanin.de" title="Email" aria-label="Email">
+									<a class="contact-options-fade2" href="mailto:contact@babanin.de">
 										<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 											<path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
 											<path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"></path>
 											<path d="M3 7l9 6l9 -6"></path>
 										</svg>
+										<span data-i18n="contact_email">Email</span>
 									</a>
-									<a class="contact-options-fade3" href="https://github.com/DaniilBabanin" title="Github" aria-label="Github">
+									<a class="contact-options-fade3" href="https://github.com/DaniilBabanin">
 										<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 											<path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
 											<path d="M7 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
@@ -112,11 +114,13 @@
 											<path d="M7 8l0 8"></path>
 											<path d="M7 8a4 4 0 0 0 4 4h4"></path>
 										</svg>
+										<span>GitHub</span>
 									</a>
-									<a class="contact-options-fade4" href="https://next.babanin.de/call/wn6jaz5h" title="Videocall" aria-label="Videocall">
+									<a class="contact-options-fade4" href="https://next.babanin.de/call/wn6jaz5h">
 										<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 											<path d="M16 10L18.5768 8.45392C19.3699 7.97803 19.7665 7.74009 20.0928 7.77051C20.3773 7.79703 20.6369 7.944 20.806 8.17433C21 8.43848 21 8.90095 21 9.8259V14.1741C21 15.099 21 15.5615 20.806 15.8257C20.6369 16.056 20.3773 16.203 20.0928 16.2295C19.7665 16.2599 19.3699 16.022 18.5768 15.5461L16 14M6.2 18H12.8C13.9201 18 14.4802 18 14.908 17.782C15.2843 17.5903 15.5903 17.2843 15.782 16.908C16 16.4802 16 15.9201 16 14.8V9.2C16 8.0799 16 7.51984 15.782 7.09202C15.5903 6.71569 15.2843 6.40973 14.908 6.21799C14.4802 6 13.9201 6 12.8 6H6.2C5.0799 6 4.51984 6 4.09202 6.21799C3.71569 6.40973 3.40973 6.71569 3.21799 7.09202C3 7.51984 3 8.07989 3 9.2V14.8C3 15.9201 3 16.4802 3.21799 16.908C3.40973 17.2843 3.71569 17.5903 4.09202 17.782C4.51984 18 5.07989 18 6.2 18Z" stroke="currentColor" fill="none"/>
 										</svg>
+										<span data-i18n="contact_video_call">Video call</span>
 									</a>
 								</div>
 							</div>
@@ -126,7 +130,7 @@
 						<button type="button" id="skills-back" data-i18n="skills_back">← Back</button>
 						<h1 id="skills-title" tabindex="-1" data-i18n="skills_title" itemprop="jobTitle">Professional Skills</h1>
 						<h3 id="cv-summary" data-i18n="cv_summary">Summary</h3>
-					<h5 id="cv-summary-text" data-i18n="cv_summary_text">Application Manager in investment and corporate banking at ODDO BHF SE. Over 10 years in IT: software development, system architecture, operations leadership.</h5>
+					<h5 id="cv-summary-text" data-i18n="cv_summary_text">Rebuilt a reproducible in-house build process for vendor-software customizations at ODDO BHF SE. Application Manager in investment and corporate banking, over 10 years in IT: software development, system architecture, operations leadership.</h5>
 
 					<h4 data-i18n="current_role" itemprop="knowsAbout">Current Role</h4>
 
@@ -134,7 +138,6 @@
 					<ul>
 						<li data-i18n="current_role_li1">Application management and third-level production support for booking, regulatory reporting and management reporting applications.</li>
 						<li data-i18n="current_role_li2">Regulatory reporting to German supervisory authorities and the European Central Bank: reconciliation, data lineage, auditability.</li>
-						<li data-i18n="current_role_li3">Rebuilt a reproducible in-house build process for vendor-software customizations.</li>
 						<li data-i18n="current_role_li4">End-to-end transaction observability with Grafana, Loki and OpenTelemetry across OpenShift and Kafka-based platforms.</li>
 						<li data-i18n="current_role_li5">Data-integration modernization with Apache Hop, SQL Server, Control-M and OpenShift.</li>
 						<li data-i18n="current_role_li6">Internal AI tooling under banking security guardrails: coding assistants, document conversion, OCR, local knowledge search.</li>
@@ -218,12 +221,12 @@
 		</div>
 		
 		<div class="page-controls">
-			<select id="language-switcher" aria-label="Select language">
+			<select id="language-switcher" data-i18n-aria-label="select_language" aria-label="Select language">
 				<option value="en" selected>EN</option>
 				<option value="de">DE</option>
 			</select>
 
-			<a href="imprint.html" id="imprint-link" data-i18n="imprint_link" aria-label="View imprint information">Imprint</a>
+			<a href="imprint.html" id="imprint-link" data-i18n="imprint_link">Imprint</a>
 		</div>
 		
 		<script type="text/javascript">

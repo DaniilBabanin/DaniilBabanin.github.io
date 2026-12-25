@@ -76,6 +76,7 @@ export function settle(page) {
 }
 
 // Scroll an element into view and check that a click on its center would reach it.
+// For a link that wraps, that is the center of its first line.
 export async function expectClickable(locator) {
   await locator.evaluate(element => {
     element.scrollIntoView({ block: 'center', behavior: 'instant' });
@@ -85,7 +86,7 @@ export async function expectClickable(locator) {
     }
   });
   await expect.poll(() => locator.evaluate(element => {
-    const box = element.getBoundingClientRect();
+    const box = element.getClientRects()[0];
     const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
     return element.contains(hit) ? 'reachable' : `covered by ${hit?.id || hit?.tagName || 'nothing (off screen)'}`;
   })).toBe('reachable');
