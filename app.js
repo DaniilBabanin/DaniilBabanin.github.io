@@ -93,8 +93,18 @@ function getParticleConfig() {
     };
 }
 
-// Particles on by default; off only if user explicitly disabled them
-let particlesEnabled = readParticlePreference() !== 'off';
+// A saved choice wins. Without one, particles run unless reduced motion is requested.
+const savedParticleChoice = readParticlePreference();
+let particlesEnabled = savedParticleChoice === null
+    ? !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    : savedParticleChoice !== 'off';
+
+// Without WebGL nothing is started and the toggle stays hidden
+const particlesSupported = typeof window.particlesJS === 'function'
+    && document.createElement('canvas').getContext('webgl') !== null;
+
+// Pending start after page load or a resize. destroyParticles() cancels it.
+let startTimer = null;
 
 // The browser may deny storage. The choice then lasts until the page is closed.
 function readParticlePreference() {
@@ -113,9 +123,13 @@ function saveParticlePreference() {
     }
 }
 
-// Function to initialize particles
+// Function to initialize particles, replacing any that are running
 function initParticles() {
-    window.particlesJS('particles-js', getParticleConfig());
+    destroyParticles();
+    if (!window.particlesJS('particles-js', getParticleConfig())) {
+        document.getElementById('toggle-particles').hidden = true;
+        return;
+    }
 
     // Fade in particles after initialization
     const particlesContainer = document.getElementById('particles-js');
@@ -127,12 +141,14 @@ function initParticles() {
 }
 
 // Load particles asynchronously and fade them in
-if (particlesEnabled) {
-    setTimeout(initParticles, 100);
+if (particlesEnabled && particlesSupported) {
+    startTimer = setTimeout(initParticles, 100);
 }
 
 // Function to destroy particles
 function destroyParticles() {
+    clearTimeout(startTimer);
+
     // Use the destroy method of the WebGLParticles instance if available
     if (window.webglParticles && typeof window.webglParticles.destroy === 'function') {
         window.webglParticles.destroy();
@@ -166,9 +182,13 @@ document.addEventListener('DOMContentLoaded', async function() {
 });
 
 document.addEventListener('DOMContentLoaded', function() {
-    updateToggleButton();
+    if (!particlesSupported) return;
 
-    document.getElementById('toggle-particles').addEventListener('click', function() {
+    const toggleButton = document.getElementById('toggle-particles');
+    updateToggleButton();
+    toggleButton.hidden = false;
+
+    toggleButton.addEventListener('click', function() {
         particlesEnabled = !particlesEnabled;
         saveParticlePreference();
 
@@ -184,17 +204,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Handle window resize to adjust particles for device changes.
     // Debounced, and height-only changes (mobile URL bar) are ignored.
-    let resizeTimer = null;
     let lastWidth = window.innerWidth;
     window.addEventListener('resize', function() {
         if (window.innerWidth === lastWidth) return;
         lastWidth = window.innerWidth;
 
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function() {
-            if (!particlesEnabled) return;
-            destroyParticles();
-            setTimeout(initParticles, 100);
-        }, 250);
+        if (!particlesEnabled) return;
+        clearTimeout(startTimer);
+        startTimer = setTimeout(initParticles, 250);
     });
 });

@@ -790,3 +790,19 @@ canvas{
     transform: scale(1.05);
   }
 }
+
+
+/* Reduced motion: no animation or transition, except the timer that shows the
+   page to German visitors when no script runs (see hold-hidden) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .german-pending body > :not(.particles) {
+    animation: hold-hidden 2s step-end both !important;
+  }
+}

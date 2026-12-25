@@ -29,13 +29,13 @@ class Quadtree {
         );
     }
     
-    // Check if a range intersects with this quadrant
+    // Check if a circular range { x, y, radius } can reach into this quadrant
     intersects(range) {
         return !(
-            range.x - range.width / 2 > this.boundary.x + this.boundary.width / 2 ||
-            range.x + range.width / 2 < this.boundary.x - this.boundary.width / 2 ||
-            range.y - range.height / 2 > this.boundary.y + this.boundary.height / 2 ||
-            range.y + range.height / 2 < this.boundary.y - this.boundary.height / 2
+            range.x - range.radius > this.boundary.x + this.boundary.width / 2 ||
+            range.x + range.radius < this.boundary.x - this.boundary.width / 2 ||
+            range.y - range.radius > this.boundary.y + this.boundary.height / 2 ||
+            range.y + range.radius < this.boundary.y - this.boundary.height / 2
         );
     }
     
@@ -138,7 +138,10 @@ class WebGLParticles {
 
     init() {
         this.setupCanvas();
-        this.setupWebGL();
+        if (!this.setupWebGL()) {
+            this.destroy();
+            return;
+        }
         this.createShaders();
         this.createBuffers();
         this.createParticles();
@@ -161,12 +164,13 @@ class WebGLParticles {
         this.gl = this.canvas.getContext('webgl') || this.canvas.getContext('experimental-webgl');
         if (!this.gl) {
             console.error('WebGL not supported');
-            return;
+            return false;
         }
         
         const gl = this.gl;
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        return true;
     }
 
     createShaders() {
@@ -480,7 +484,12 @@ class WebGLParticles {
             if (this.config.interactivity.events.onclick.enable) {
                 const mode = this.config.interactivity.events.onclick.mode;
                 if (mode === 'push') {
-                    for (let i = 0; i < this.config.interactivity.modes.push.particles_nb; i++) {
+                    const limit = this.config.particles.number.value * 2;
+                    const count = Math.min(
+                        this.config.interactivity.modes.push.particles_nb,
+                        limit - this.particles.length
+                    );
+                    for (let i = 0; i < count; i++) {
                         this.particles.push(this.createParticle({
                             x: this.mouse.x,
                             y: this.mouse.y
@@ -979,8 +988,11 @@ class WebGLParticles {
 (function() {
     let webglParticlesInstance = null;
     
+    // Returns null when WebGL is unavailable
     window.particlesJS = function(tag_id, params) {
-        webglParticlesInstance = new WebGLParticles(tag_id, params);
+        const instance = new WebGLParticles(tag_id, params);
+        if (!instance.gl) return null;
+        webglParticlesInstance = instance;
         // Keep backward compatibility
         window.webglParticles = webglParticlesInstance;
         return webglParticlesInstance;

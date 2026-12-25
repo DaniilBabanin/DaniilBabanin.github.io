@@ -133,6 +133,20 @@ test.describe('with a controlled clock', () => {
   }
 });
 
+test.describe('before the first start', () => {
+  needsWebGL(test);
+  test('disabling cancels it', async ({ page }) => {
+    const start = new Date('2026-01-01T00:00:00Z');
+    await page.clock.install({ time: start });
+    await page.clock.pauseAt(new Date(start.getTime() + 1000));
+    await open(page, pages.homepage);
+    await expect(canvases(page)).toHaveCount(0);
+    await particleToggle(page).click();
+    await page.clock.runFor(1000);
+    await expect(canvases(page)).toHaveCount(0);
+  });
+});
+
 test('without WebGL there is no error, no canvas and no toggle', async ({ page }) => {
   const errors = collectPageErrors(page);
   await page.addInitScript(() => {
